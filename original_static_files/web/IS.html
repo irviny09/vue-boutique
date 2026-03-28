@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Login - PERRONSOTA</title>
+    <link rel="stylesheet" href="../css/IS.css">
+</head>
+<body>
+
+<div class="container">
+
+    <!-- LOGO -->
+    <a href="index.html" class="logo-container">
+        <img src="../web/LogoT.png" alt="Logo">
+    </a>
+
+    <!-- CAJA -->
+    <div class="login-box">
+
+        <!-- LOGIN -->
+        <form id="loginForm" class="visible">
+            <h2>Iniciar Sesión</h2>
+
+            <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" required>
+            </div>
+
+            <button type="submit">Entrar</button>
+
+            <p class="switch">
+                ¿No tienes cuenta?
+                <span onclick="mostrarRegistro()">Crear cuenta</span>
+            </p>
+        </form>
+
+        <!-- REGISTRO -->
+        <form id="registerForm" class="hidden">
+
+            <h2>Crear Cuenta</h2>
+
+            <div class="input-group">
+                <label>Nombre</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Apellido Paterno</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Apellido Materno</label>
+                <input type="text" required>
+            </div>
+
+            <div class="input-group">
+                <label>Teléfono</label>
+                <input type="tel" required>
+            </div>
+
+
+            <div class="input-group">
+                <label>Correo Electrónico</label>
+                <input type="email" required>
+            </div>
+
+            <div class="input-group">
+                <label>Contraseña</label>
+                <input type="password" required>
+            </div>
+
+            <button type="submit">Registrarse</button>
+
+            <p class="switch">
+                ¿Ya tienes cuenta?
+                <span onclick="mostrarLogin()">Iniciar sesión</span>
+            </p>
+
+        </form>
+
+    </div>
+
+</div>
+
+<!-- TRANSICIÓN -->
+<div class="page-transition">
+    <img src="../web/LogoT.png" class="transition-logo">
+</div>
+
+<script src="../script_IS.js"></script>
+
+<script>
+function mostrarRegistro() {
+    document.getElementById("loginForm").classList.remove("visible");
+    document.getElementById("loginForm").classList.add("hidden");
+
+    document.getElementById("registerForm").classList.remove("hidden");
+    document.getElementById("registerForm").classList.add("visible");
+}
+
+function mostrarLogin() {
+    document.getElementById("registerForm").classList.remove("visible");
+    document.getElementById("registerForm").classList.add("hidden");
+
+    document.getElementById("loginForm").classList.remove("hidden");
+    document.getElementById("loginForm").classList.add("visible");
+}
+</script>
+
+</body>
+</html>

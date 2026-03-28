@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Admin - PERRONSOTA</title>
+    <link rel="stylesheet" href="../css/admin.css">
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<div class="sidebar">
+    <h2>PERRONSOTA</h2>
+
+    <ul>
+        <li onclick="mostrar('dashboard')">Dashboard</li>
+        <li onclick="mostrar('productos')">Inventario</li>
+        <li onclick="mostrar('usuarios')">Usuarios</li>
+        <li onclick="mostrar('pedidos')">Pedidos</li>
+    </ul>
+</div>
+
+<!-- MAIN -->
+<div class="main">
+
+    <!-- DASHBOARD -->
+    <div id="dashboard" class="section active">
+        <h1>Dashboard</h1>
+        <p>Bienvenido al panel de administración mirame caundo te toques</p>
+    </div>
+
+    <!-- INVENTARIO -->
+    <div id="productos" class="section">
+
+        <h1>Inventario</h1>
+
+        <!-- FORM -->
+        <div class="form-agregar">
+
+            <input type="text" id="nombre" placeholder="Nombre">
+            <input type="text" id="descripcion" placeholder="Descripción">
+            <input type="number" id="precio" placeholder="Precio">
+
+            <input type="text" id="departamento" placeholder="Departamento">
+            <input type="text" id="marca" placeholder="Marca">
+            <input type="text" id="color" placeholder="Color">
+
+            <input type="text" id="tipo" placeholder="Tipo">
+            <input type="number" id="stock" placeholder="Stock">
+            <input type="text" id="talla" placeholder="Talla">
+
+            <input type="text" id="sku" placeholder="SKU">
+
+            <!-- INPUT IMAGEN -->
+            <input type="file" id="imagen" accept="image/*">
+            <img id="preview" style="width:60px; display:none; border-radius:6px;">
+
+            <button onclick="agregarProducto()">Agregar Producto</button>
+
+        </div>
+
+        <!-- TABLA -->
+        <div class="tabla">
+
+            <div class="fila encabezado">
+                <span>ID</span>
+                <span>Nombre</span>
+                <span>Precio</span>
+                <span>Tipo</span>
+                <span>Marca</span>
+                <span>Stock</span>
+                <span>Img</span>
+                <span>Acciones</span>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- USUARIOS -->
+    <div id="usuarios" class="section">
+        <h1>Usuarios</h1>
+
+        <div class="tabla">
+            <div class="fila encabezado">
+                <span>Nombre</span>
+                <span>Teléfono</span>
+                <span>Talla</span>
+            </div>
+
+            <div class="fila">
+                <span>Mau</span>
+                <span>5512345678</span>
+                <span>M</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- PEDIDOS -->
+    <div id="pedidos" class="section">
+        <h1>Pedidos</h1>
+
+        <div class="tabla">
+            <div class="fila encabezado">
+                <span>Usuario</span>
+                <span>Total</span>
+                <span>Estado</span>
+            </div>
+
+            <div class="fila">
+                <span>Mau</span>
+                <span>$898</span>
+                <span>En proceso</span>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<!-- SCRIPT -->
+<script>
+
+function mostrar(seccion) {
+    document.querySelectorAll(".section").forEach(sec => {
+        sec.classList.remove("active");
+    });
+
+    document.getElementById(seccion).classList.add("active");
+}
+
+let id = 1;
+let imagenBase64 = "";
+
+/* PREVIEW */
+document.getElementById("imagen").addEventListener("change", function(e) {
+    const file = e.target.files[0];
+
+    if (!file) return;
+
+    const reader = new FileReader();
+
+    reader.onload = function(event) {
+        imagenBase64 = event.target.result;
+
+        const preview = document.getElementById("preview");
+        preview.src = imagenBase64;
+        preview.style.display = "block";
+    };
+
+    reader.readAsDataURL(file);
+});
+
+/* AGREGAR */
+function agregarProducto() {
+    const nombre = document.getElementById("nombre").value;
+    const precio = document.getElementById("precio").value;
+    const tipo = document.getElementById("tipo").value;
+    const marca = document.getElementById("marca").value;
+    const stock = document.getElementById("stock").value;
+
+    if (!nombre || !precio) {
+        alert("Faltan datos");
+        return;
+    }
+
+    const tabla = document.querySelector("#productos .tabla");
+
+    const fila = document.createElement("div");
+    fila.classList.add("fila");
+
+    fila.innerHTML = `
+        <span>${id++}</span>
+        <span>${nombre}</span>
+        <span>$${precio}</span>
+        <span>${tipo}</span>
+        <span>${marca}</span>
+        <span>${stock}</span>
+        <span><img src="${imagenBase64}" style="width:50px; border-radius:6px;"></span>
+        <span>
+            <button onclick="editarProducto(this)">Editar</button>
+            <button onclick="this.parentElement.parentElement.remove()">Eliminar</button>
+        </span>
+    `;
+
+    tabla.appendChild(fila);
+
+    limpiarInputs();
+}
+
+/* EDITAR */
+function editarProducto(btn) {
+    const fila = btn.parentElement.parentElement;
+
+    document.getElementById("nombre").value = fila.children[1].innerText;
+    document.getElementById("precio").value = fila.children[2].innerText.replace("$","");
+    document.getElementById("tipo").value = fila.children[3].innerText;
+    document.getElementById("marca").value = fila.children[4].innerText;
+    document.getElementById("stock").value = fila.children[5].innerText;
+
+    fila.remove();
+}
+
+/* LIMPIAR */
+function limpiarInputs() {
+    document.querySelectorAll(".form-agregar input").forEach(input => {
+        input.value = "";
+    });
+
+    document.getElementById("preview").style.display = "none";
+    imagenBase64 = "";
+}
+
+</script>
+
+</body>
+</html>

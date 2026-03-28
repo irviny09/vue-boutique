@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito - PERRONSOTA</title>
+    <link rel="stylesheet" href="../css/carrito.css">
+</head>
+<body>
+
+    <!-- HEADER -->
+    <header>
+        <div class="logo" onclick="location.href='index.html'">
+            PERRONSOTA
+        </div>
+    </header>
+
+    <!-- CONTENEDOR -->
+    <div class="carrito-container">
+
+        <!-- PRODUCTOS -->
+        <div class="carrito-productos">
+
+            <div class="producto">
+                <img src="../web/1.png" alt="">
+                <div class="producto-info">
+                    <h3>Playera Negra Básica</h3>
+                    <p>Talla: M</p>
+                    <p>Color: Negra</p>
+                    <p>SKU: M001</p>
+                </div>
+                <div class="producto-precio">$299</div>
+                <button class="btn-eliminar">X</button>
+            </div>
+
+            <div class="producto">
+                <img src="../web/1.png" alt="">
+                <div class="producto-info">
+                    <h3>Sudadera Oversize</h3>
+                    <p>Talla: L</p>
+                    <p>Color: Gris</p>
+                    <p>SKU: S002</p>
+                </div>
+                <div class="producto-precio">$599</div>
+                <button class="btn-eliminar">X</button>
+            </div>
+
+        </div>
+
+        <!-- RESUMEN -->
+        <div class="carrito-resumen">
+            <h2>Resumen</h2>
+
+            <div class="resumen-item">
+                <span>Subtotal</span>
+                <span id="subtotal">$898</span>
+            </div>
+
+            <div class="resumen-item">
+                <span>Envío</span>
+                <span id="envio">Calculando...</span>
+            </div>
+
+            <div class="total">
+                otal: <span id="total">$898</span>
+            </div>
+
+            <!-- BOTÓN CORREGIDO -->
+            <button class="btn-pagar" onclick="irEnvio()">
+                Continuar con envío
+            </button>
+        </div>
+
+    </div>
+
+    <!-- TRANSICIÓN -->
+    <div class="page-transition">
+        <img src="../web/LogoT.png" class="transition-logo">
+    </div>
+
+    <!-- SCRIPT -->
+    <script src="../script_car.js"></script>
+
+    <script>
+        function irEnvio() {
+            window.location.href = "envio.html";
+        }
+    </script>
+
+</body>
+</html>
