@@ -1,6 +1,9 @@
 import axios from 'axios';
 
-export const BASE_URL = import.meta.env.VITE_API_URL || 'http://localhost:8080';
+// Si VITE_API_URL está vacío → URL relativa (usa el proxy de Vite)
+// Si tiene valor → URL absoluta (para producción/build directo)
+export const BASE_URL = import.meta.env.VITE_API_URL ?? '';
+
 
 const apiClient = axios.create({
   baseURL: BASE_URL,
